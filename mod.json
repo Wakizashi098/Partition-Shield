@@ -1,0 +1,12 @@
+{
+  "name": "Partition Shield",
+  "displayName": "Partition Shield",
+  "author": "Wakizashi",
+  "description": "Builds team-colored energy shield domes from hexagonal cells. A Shield Core powers the network, a Template Projector sets the dome's shape and coverage, and Shield Projectors fill it with cells that block enemy fire and regenerate.",
+  "subtitle": "Segmented energy shield domes",
+  "version": "1.3.0",
+  "minGameVersion": "160.9",
+  "main": "exogenesis.ExoMod",
+  "java": true,
+  "hidden": false
+}
