@@ -4,7 +4,7 @@ param(
     [string]$R8Jar = $env:R8_JAR,
     [string]$AndroidJar = $env:ANDROID_JAR,
     [string]$GameJar = 'C:\Program Files (x86)\Steam\steamapps\common\Mindustry\jre\desktop.jar',
-    [int]$MinApi = 24
+    [int]$MinApi = 21
 )
 
 # Builds an Android-compatible copy of a mod JAR: the original JAR contents
