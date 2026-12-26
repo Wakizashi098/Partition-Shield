@@ -33,11 +33,15 @@ Requires **Mindustry 8, build 160.9 or newer**.
 
 4. Wait for the download to finish, then restart the game when prompted.
 
-Mindustry downloads the JAR attached to the [latest release](https://github.com/Wakizashi098/Partition-Shield/releases/latest), so this always installs the current version.
+Mindustry downloads the JAR attached to the [latest release](https://github.com/Wakizashi098/Partition-Shield/releases/latest), so this always installs the current version. The release contains `dexed-PartitionShield.jar` (both Java classes for PC and `classes.dex` for Android), and the game automatically prefers that asset over the PC-only `PartitionShield.jar`.
 
 > If the import fails with **Forbidden**, GitHub's anonymous API limit for your IP is temporarily exhausted (60 requests per hour, shared between everyone on the same IP). Wait a few minutes and try again, or use the direct download below.
+>
+> If a browser or phone scanner says the file contains a **virus**, it is a false positive: the mod is open source, and the JAR contains only the compiled mod classes and its textures/shaders/bundles. Use the in-game GitHub import or the direct links below.
 
 ### Manual
+
+**PC (Windows / Linux / macOS):**
 
 1. Download **`PartitionShield.jar`**:
    - direct link (always the newest JAR, no GitHub API involved): <https://github.com/Wakizashi098/Partition-Shield/releases/latest/download/PartitionShield.jar>
@@ -48,6 +52,14 @@ Mindustry downloads the JAR attached to the [latest release](https://github.com/
    - **macOS:** `~/Library/Application Support/Mindustry/mods`
 3. Restart Mindustry.
 
+**Android:**
+
+1. Download **`dexed-PartitionShield.jar`**: <https://github.com/Wakizashi098/Partition-Shield/releases/latest/download/dexed-PartitionShield.jar>
+2. Import it in Mindustry via **Mods → Import Mod → File**, or copy it into the game's mods folder (`Android/data/io.anuke.mindustry/files/mods`; for the beta build `io.anuke.mindustry.be`).
+3. Restart Mindustry.
+
+> **Android 14 and newer:** on some devices Android blocks loading Java mods entirely, and Mindustry shows *"Mindustry is unable to load this mod. Your device is blocking import of Java mods due to recent changes in Android."* This is an Android security restriction rather than a mod bug. The dexed build works where Mindustry's compatibility workaround works; if the device still blocks it, there is no known workaround short of playing on PC or an older Android version.
+
 ## Building from source
 
 The mod is written in Java 17 against the Mindustry desktop JAR.
@@ -55,16 +67,24 @@ The mod is written in Java 17 against the Mindustry desktop JAR.
 - `src/` — Java sources (`exogenesis.*`), `main` class `exogenesis.ExoMod`
 - `bundles/`, `shaders/`, `sprites/`, `mod.json`, `icon.png` — mod resources
 - `build.ps1` — Windows/PowerShell build script: compiles with `javac`, packs `build/exogenesis.jar`, and installs it into the mods folder. Adjust the `$Jdk`, `$GameJar`, and `$ModsDir` paths at the top for your setup (JDK 17+).
+- `tools/build_dexed.ps1` — builds `build/dexed-PartitionShield.jar` (the original JAR plus `classes.dex`) for Android using D8 from R8 and an Android SDK `android.jar`; it downloads R8 from Google Maven automatically if no local copy is supplied.
 - `tools/gen_sprites.py` — regenerates the block sprites (Python 3 + Pillow)
 
 ## Русский
 
 **Partition Shield** — мод для Mindustry, который строит командные энергетические купола из шестиугольных ячеек. **Ядро щита** питает и охлаждает сеть, **Шаблонный проектор** задаёт форму и сектор купола, а **Проекторы щита** заполняют купол ячейками, которые блокируют огонь противника и восстанавливаются.
 
-**Установка (в игре):** откройте раздел модов → «Импорт мода» → GitHub → вставьте `https://github.com/Wakizashi098/Partition-Shield` и дождитесь загрузки.
+**Установка (в игре):** откройте раздел модов → «Импорт мода» → GitHub → вставьте `https://github.com/Wakizashi098/Partition-Shield` и дождитесь загрузки. Игра сама выберет `dexed-PartitionShield.jar` — он подходит и для ПК, и для Android.
 
-**Вручную:** скачайте `PartitionShield.jar` по прямой ссылке — <https://github.com/Wakizashi098/Partition-Shield/releases/latest/download/PartitionShield.jar> (всегда самый новый файл) — и положите в папку модов (`%APPDATA%\Mindustry\mods` в Windows).
+**Вручную:**
+
+- **ПК:** скачайте `PartitionShield.jar` по прямой ссылке — <https://github.com/Wakizashi098/Partition-Shield/releases/latest/download/PartitionShield.jar> — и положите в `%APPDATA%\Mindustry\mods` (Windows).
+- **Android:** скачайте `dexed-PartitionShield.jar` — <https://github.com/Wakizashi098/Partition-Shield/releases/latest/download/dexed-PartitionShield.jar> — и импортируйте его в игре через «Моды» → «Импорт мода» → «Файл» (или положите в `Android/data/io.anuke.mindustry/files/mods`).
 
 Если импорт в игре выдаёт **Forbidden** — это не вирус и не ошибка мода: GitHub ограничивает число анонимных запросов к своему API (60 в час на IP-адрес). Подождите несколько минут или установите jar вручную по ссылке выше.
+
+Если браузер или телефон пишет **«обнаружен вирус»** — это ложное срабатывание на неподписанный `.jar`. Мод открытый, его исходники лежат в этом репозитории, а внутри архива только классы мода и ресурсы. Скачайте через импорт в игре или по прямой ссылке.
+
+**Android 14 и новее:** на части устройств Android вообще запрещает загрузку Java-модов (в игре появляется сообщение «Ваше устройство блокирует импорт Java-модов из-за недавних изменений в Android»). Это ограничение системы, а не мода; если dexed-сборка не загрузилась, известного обхода нет — остаётся ПК или более старая версия Android.
 
 Требуется **Mindustry 8, сборка 160.9 или новее**.
