@@ -35,9 +35,13 @@ Requires **Mindustry 8, build 160.9 or newer**.
 
 Mindustry downloads the JAR attached to the [latest release](https://github.com/Wakizashi098/Partition-Shield/releases/latest), so this always installs the current version.
 
+> If the import fails with **Forbidden**, GitHub's anonymous API limit for your IP is temporarily exhausted (60 requests per hour, shared between everyone on the same IP). Wait a few minutes and try again, or use the direct download below.
+
 ### Manual
 
-1. Download **`PartitionShield.jar`** from the [latest release](https://github.com/Wakizashi098/Partition-Shield/releases/latest).
+1. Download **`PartitionShield.jar`**:
+   - direct link (always the newest JAR, no GitHub API involved): <https://github.com/Wakizashi098/Partition-Shield/releases/latest/download/PartitionShield.jar>
+   - or from the [latest release](https://github.com/Wakizashi098/Partition-Shield/releases/latest) page
 2. Put it into your Mindustry mods folder:
    - **Windows:** `%APPDATA%\Mindustry\mods`
    - **Linux:** `~/.local/share/Mindustry/mods`
@@ -59,6 +63,8 @@ The mod is written in Java 17 against the Mindustry desktop JAR.
 
 **Установка (в игре):** откройте раздел модов → «Импорт мода» → GitHub → вставьте `https://github.com/Wakizashi098/Partition-Shield` и дождитесь загрузки.
 
-**Вручную:** скачайте `PartitionShield.jar` из [последнего релиза](https://github.com/Wakizashi098/Partition-Shield/releases/latest) и положите в папку модов (`%APPDATA%\Mindustry\mods` в Windows).
+**Вручную:** скачайте `PartitionShield.jar` по прямой ссылке — <https://github.com/Wakizashi098/Partition-Shield/releases/latest/download/PartitionShield.jar> (всегда самый новый файл) — и положите в папку модов (`%APPDATA%\Mindustry\mods` в Windows).
+
+Если импорт в игре выдаёт **Forbidden** — это не вирус и не ошибка мода: GitHub ограничивает число анонимных запросов к своему API (60 в час на IP-адрес). Подождите несколько минут или установите jar вручную по ссылке выше.
 
 Требуется **Mindustry 8, сборка 160.9 или новее**.
